@@ -1,4 +1,6 @@
 // src/pages/Login.jsx
+import { Link } from 'react-router-dom';
+
 export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
@@ -16,8 +18,13 @@ export default function Login() {
         <input
           type="password"
           placeholder="Contraseña"
-          className="w-full text-lg p-4 border border-gray-300 rounded mb-8 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full text-lg p-4 border border-gray-300 rounded mb-6 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
+
+        {/* Enlace a la página de registro */}
+        <Link to="/registro.jsx" className="block text-center text-blue-600 hover:underline mb-6">
+          ¿No tienes una cuenta? Regístrate
+        </Link>
 
         <button
           type="submit"
