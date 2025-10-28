@@ -22,7 +22,7 @@ export default function Login() {
         />
 
         {/* Enlace a la página de registro */}
-        <Link to="/registro.jsx" className="block text-center text-blue-600 hover:underline mb-6">
+        <Link to="/registro" className="block text-center text-blue-600 hover:underline mb-6">
           ¿No tienes una cuenta? Regístrate
         </Link>
 

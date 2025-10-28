@@ -1,8 +1,9 @@
 import express from "express";
-import { login } from "../controllers/usuario.controller.js";
+import { register, login } from "../controllers/usuario.controller.js";
 
 const router = express.Router();
 
-router.post("/auth/login", login);
+router.post("/", register);
+router.post("/login", login);
 
 export default router;

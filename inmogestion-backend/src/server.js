@@ -22,8 +22,8 @@ dotenv.config();
 
 const app = express();
 
-// Puerto en el que correrá el servidor, puede venir del .env o usar 4000 por defecto
-const PORT = process.env.PORT || 4000;
+// Puerto en el que correrá el servidor, puede venir del .env o usar 3000 por defecto
+const PORT = process.env.PORT || 3000;
 
 // Middlewares globales
 app.use(cors()); // Permite solicitudes desde otros orígenes (CORS)
@@ -39,7 +39,8 @@ app.get('/', (req, res) => {
 
 
 // Rutas de usuarios: requieren token y rol (ejemplo: admin)
-app.use("/api/usuarios", verificarToken, verificarRol, usuarioRoutes);
+app.use("/api/usuarios", usuarioRoutes);
+
 
 // Rutas de clientes: requieren token (usuario autenticado)
 //app.use("/api/clientes", verificarToken, clienteRoutes);
@@ -63,6 +64,8 @@ app.use("/api/interacciones", interaccionRoutes);
 // Rutas públicas (sin autenticación)
 // Aquí va el login, registro y otras rutas abiertas
 app.use("/api/auth", authRoutes);
+app.use("/api/auth/register", authRegisterRoutes);
+
 
 // Iniciar el servidor en el puerto configurado
 app.listen(PORT, () => {
